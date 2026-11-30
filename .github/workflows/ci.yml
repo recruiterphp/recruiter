@@ -122,3 +122,18 @@ jobs:
 
     - name: Run long tests
       run: make test-acceptance-long
+
+  auto-merge:
+    name: 'Auto-merge composer update'
+    # Only for runs dispatched by the Composer Update workflow on its PR branch
+    if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/chore/composer-update'
+    needs: [test-fast]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      pull-requests: write
+    steps:
+    - name: Rebase and merge the pull request
+      env:
+        GH_TOKEN: ${{ github.token }}
+      run: gh pr merge "$GITHUB_REF_NAME" --repo "$GITHUB_REPOSITORY" --rebase --match-head-commit "$GITHUB_SHA"
