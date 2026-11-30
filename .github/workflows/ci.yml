@@ -33,7 +33,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        php_version: ['8.4', '8.5']
+        php_version: ['8.4', '8.5', '8.6']
     steps:
     - uses: actions/checkout@v4
 
@@ -69,7 +69,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        php_version: ['8.4', '8.5']
+        php_version: ['8.4', '8.5', '8.6']
     env:
       COMPOSE_FILE: compose.yaml
     steps:
@@ -106,7 +106,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        php_version: ['8.4', '8.5']
+        php_version: ['8.4', '8.5', '8.6']
     env:
       COMPOSE_FILE: compose.yaml
     steps:
